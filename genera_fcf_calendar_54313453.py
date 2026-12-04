@@ -10,12 +10,31 @@ import hashlib
 # CONFIGURACIÓN
 # ==========================
 
-# calendario: https://www.fcf.cat/ca/competicio?temporadaId=22&disciplinaId=19308233&competicioId=58780226&grupId=59348622&tab=calendari
+# calendario: https://www.fcf.cat/ca/competicio/2026-2027/cadet-primera-divisio-s15/grup-9/calendari
 # detalle: https://www.fcf.cat/ca/competicio/acta/4200750
 # equipo: https://www.fcf.cat/ca/clubs/40492704/categories/54313453
 # equipo: https://www.fcf.cat/api/clubs/40492704/team/54313453
 # partidos: https://www.fcf.cat/api/competition/partidos?grupId=59348622
 
+# ==========================
+# Otras APIs:
+# ==========================
+## /clubs
+# https://www.fcf.cat/api/clubs/6592
+# https://www.fcf.cat/api/clubs/40492704/team/54313453
+# https://www.fcf.cat/api/clubs/filters
+# https://www.fcf.cat/api/clubs/search?q=fundacio%20academia
+## /camps
+# https://www.fcf.cat/api/camps/662
+# https://www.fcf.cat/api/camps/tipus
+# https://www.fcf.cat/api/camps/municipios
+# https://www.fcf.cat/api/camps/search?name=santa%20eulalia
+## /competition
+# https://www.fcf.cat/api/competition/temporadas
+# https://www.fcf.cat/api/competition/disciplines
+# https://www.fcf.cat/api/competition/competicions?disciplinaId=19308233&temporada=22
+# https://www.fcf.cat/api/competition/equipos?grupId=59348622
+# https://www.fcf.cat/api/competition/partidos?grupId=59348622
 
 BASE_URL = "https://www.fcf.cat/"
 TEMPORADA = "22"
