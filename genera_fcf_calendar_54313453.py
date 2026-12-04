@@ -45,14 +45,17 @@ ZONA = ZoneInfo("Europe/Madrid")
 
 # PARTIDOS_URL = f"{BASE_URL}api/competition/partidos?grupId={GRUPO}"
 EQUIPO_URL = f"{BASE_URL}api/clubs/{CLUB}/team/{EQUIPO}"
-REFERER_URL = f"{BASE_URL}ca/clubs/{CLUB}/categories/{EQUIPO}"
+REFERER_URL = f"{BASE_URL}ca/clubs/{CLUB}/categories/{EQUIPO}"  # https://www.fcf.cat/ca/competicio/2026-2027/cadet-primera-divisio-s15/grup-9/resultats
 REQUEST_HEADER = {
   'Host': 'www.fcf.cat',
   'Referer': REFERER_URL,
   'Sec-Fetch-Site': 'same-origin',
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36',
   'x-fcf-web': '2',  # new at 02/12/26
+  # 'Sec-Fetch-Mode': 'cors',
+  # 'Sec-Fetch-Dest': 'empty',
   # 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
+  # 'Accept': '*/*',
   # 'Upgrade-Insecure-Requests': '1'
 }
 response = requests.get(EQUIPO_URL, headers=REQUEST_HEADER)
