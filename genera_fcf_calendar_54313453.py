@@ -45,11 +45,13 @@ ZONA = ZoneInfo("Europe/Madrid")
 
 # PARTIDOS_URL = f"{BASE_URL}api/competition/partidos?grupId={GRUPO}"
 EQUIPO_URL = f"{BASE_URL}api/clubs/{CLUB}/team/{EQUIPO}"
+REFERER_URL = f"{BASE_URL}ca/clubs/{CLUB}/categories/{EQUIPO}"
 REQUEST_HEADER = {
   'Host': 'www.fcf.cat',
-  'Referer': 'https://www.fcf.cat/ca/clubs/40492704/categories/54313453',
+  'Referer': REFERER_URL,
   'Sec-Fetch-Site': 'same-origin',
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36',
+  'x-fcf-web': '2',  # new at 02/12/26
   # 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
   # 'Upgrade-Insecure-Requests': '1'
 }
