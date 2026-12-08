@@ -71,8 +71,9 @@ REQUEST_HEADER = {
   'Sec-Fetch-Site': 'same-origin',
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36',
   'x-fcf-web': '2',  # new at 02/12/26
-  # 'Sec-Fetch-Mode': 'cors',
-  # 'Sec-Fetch-Dest': 'empty',
+  'Accept-Encoding': 'gzip, deflate, br, zstd',  # new at 07/12/26
+  'Sec-Fetch-Mode': 'cors',  # new at 07/12/26
+  'Sec-Fetch-Dest': 'empty',  # new at 07/12/26
   # 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
   # 'Accept': '*/*',
   # 'Upgrade-Insecure-Requests': '1'
