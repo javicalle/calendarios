@@ -2,3 +2,4 @@
 ics~=0.7.2
 requests~=2.32.5
 awswaf-solver-api @ git+https://github.com/jonathanyly/awswaf-solver-api@main
+rnet~=2.4.2  # required by awswaf-solver-api
