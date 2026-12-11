@@ -6,6 +6,9 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 import hashlib
 
+from rnet import Client, Emulation, Method, redirect
+from AWSSolver.Solver import AwsSolver
+
 # ==========================
 # CONFIGURACIÓN
 # ==========================
@@ -65,26 +68,44 @@ ZONA = ZoneInfo("Europe/Madrid")
 # PARTIDOS_URL = f"{BASE_URL}api/competition/partidos?grupId={GRUPO}"
 EQUIPO_URL = f"{BASE_URL}api/clubs/{CLUB}/team/{EQUIPO}"
 REFERER_URL = f"{BASE_URL}ca/clubs/{CLUB}/categories/{EQUIPO}"  # https://www.fcf.cat/ca/competicio/2026-2027/cadet-primera-divisio-s15/grup-9/resultats
+USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36'
 REQUEST_HEADER = {
   'Host': 'www.fcf.cat',
-  'Referer': REFERER_URL,
-  'Sec-Fetch-Site': 'same-origin',
-  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36',
-  'x-fcf-web': '2',  # new at 02/12/26
+  'Referer': f'{REFERER_URL}',
+  'User-Agent': f'{USER_AGENT}',
   'Accept-Encoding': 'gzip, deflate, br, zstd',  # new at 07/12/26
+  'x-fcf-web': '2',  # new at 02/12/26
+  'Sec-Fetch-Site': 'same-origin',
   'Sec-Fetch-Mode': 'cors',  # new at 07/12/26
   'Sec-Fetch-Dest': 'empty',  # new at 07/12/26
+  'Accept': 'text/html,application/json',  # new at 07/12/26
   # 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
   # 'Accept': '*/*',
   # 'Upgrade-Insecure-Requests': '1'
 }
-response = requests.get(EQUIPO_URL, headers=REQUEST_HEADER)
+response = requests.get(EQUIPO_URL, timeout=timedelta(seconds = 10), headers=REQUEST_HEADER)
 # print(f"::warning ::Status: {response.status_code}")
 # print(f"::warning ::x-amzn-waf-action: {response.headers.get("x-amzn-waf-action", "not present")}")
 # print(f"::warning ::aws-waf-token cookie: {response.cookies.get("aws-waf-token", "not set")}")
 # print(f"::warning ::Response: {response.text}")
 # response = requests.get(EQUIPO_URL)
 response.raise_for_status()
+
+# get AWS WAF cookie
+text = await response.text()
+print(f"::warning ::Got HTML ({len(text)} bytes)")
+
+solver = AwsSolver(user_agent=USER_AGENT, domain="www.fcf.cat")
+token = await solver.solve(text)
+
+print(f"::warning ::Token: {token}")
+cookies = {
+    "aws-waf-token": token
+}
+# response = await client.request(method=getattr(Method, "GET"), url=f"{URL}", timeout=timedelta(seconds = 10), headers=HEADERS, cookies = cookies)
+response = requests.get(EQUIPO_URL, timeout=timedelta(seconds = 10), headers=REQUEST_HEADER, cookies = cookies)
+response.raise_for_status()
+# get AWS WAF cookie
 
 # try:
 #     response = requests.get('https://httpbin.org/status/403')
