@@ -104,15 +104,6 @@ UID:6c7f3c7ba51882cc6f5ded8cef284641
 URL:https://www.fcf.cat/competicio/acta/4200942
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:Jornada 2\n\nCondición: Local\nLocal: FUNDACIÓ ACADEMIA F. L'HOSPITALET  "A"\nVisitante: FUNDACIÓ FUTBOL BADALONA "C"\n\nGoogle Maps: https://www.google.com/maps/search/?api=1&query=41.361715\,2.12104\nCampo: CAMP DE FUTBOL MPAL. SANTA EULÀLIA\, https://www.fcf.cat/camps/662\n\nDetalle del partido:\nhttps://www.fcf.cat/competicio/acta/4200758
-DTEND:20261004T133000Z
-LOCATION:CAMP DE FUTBOL MPAL. SANTA EULÀLIA
-DTSTART:20261004T113000Z
-SUMMARY:🏠 FUNDACIÓ ACADEMIA F. L'HOSPITALET  "A" vs FUNDACIÓ FUTBOL BADALONA "C"
-UID:66a36de152488bf232b9c3092556361b
-URL:https://www.fcf.cat/competicio/acta/4200758
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:Jornada 11\n\nCondición: Local\nLocal: FUNDACIÓ ACADEMIA F. L'HOSPITALET  "A"\nVisitante: PARC\, U.D. "A"\n\nGoogle Maps: https://www.google.com/maps/search/?api=1&query=41.361715\,2.12104\nCampo: CAMP DE FUTBOL MPAL. SANTA EULÀLIA\, https://www.fcf.cat/camps/662\n\nDetalle del partido:\nhttps://www.fcf.cat/competicio/acta/4200830
 DTEND:20261212T130000Z
 LOCATION:CAMP DE FUTBOL MPAL. SANTA EULÀLIA
@@ -276,9 +267,9 @@ URL:https://www.fcf.cat/competicio/acta/4200847
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:Jornada 12\n\nCondición: Visitante\nLocal: BUFALA\, C.F. "C"\nVisitante: FUNDACIÓ ACADEMIA F. L'HOSPITALET  "A"\n\nGoogle Maps: https://www.google.com/maps/search/?api=1&query=41.459773\,2.237186\nCampo: CAMP DE FUTBOL ZEM BUFALÀ\, https://www.fcf.cat/camps/238\n\nDetalle del partido:\nhttps://www.fcf.cat/competicio/acta/4200839
-DTEND:20261220T150000Z
+DTEND:20261220T173000Z
 LOCATION:CAMP DE FUTBOL ZEM BUFALÀ
-DTSTART:20261220T130000Z
+DTSTART:20261220T153000Z
 SUMMARY:🚗 BUFALA\, C.F. "C" vs FUNDACIÓ ACADEMIA F. L'HOSPITALET  "A"
 UID:d530be25ea1c8efe0dece8f7af5be54b
 URL:https://www.fcf.cat/competicio/acta/4200839
