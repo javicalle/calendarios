@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 import hashlib
 
+import asyncio
 from wreq import Client, Emulation
 from wreq.redirect import Policy
 from AWSSolver.Solver import AwsSolver
@@ -86,16 +87,16 @@ REQUEST_HEADER = {
 }
 # response = requests.get(EQUIPO_URL, timeout=timedelta(seconds = 10), headers=REQUEST_HEADER)
 client = Client(emulation=Emulation.Chrome143, cookie_store=True, redirect=Policy.limited(5))
-response = client.get(f"{EQUIPO_URL}", timeout=timedelta(seconds=10), headers=REQUEST_HEADER)
+response = asyncio.run(client.get(f"{EQUIPO_URL}", timeout=timedelta(seconds=10), headers=REQUEST_HEADER))
 # print(f"::warning ::Status: {response.status_code}")
 # print(f"::warning ::x-amzn-waf-action: {response.headers.get("x-amzn-waf-action", "not present")}")
 # print(f"::warning ::aws-waf-token cookie: {response.cookies.get("aws-waf-token", "not set")}")
 # print(f"::warning ::Response: {response.text}")
 # response = requests.get(EQUIPO_URL)
-response.raise_for_status()
+# response.raise_for_status()
 
 # get AWS WAF cookie
-text = response.text()
+text = asyncio.run(response.text())
 print(f"::warning ::Got HTML ({len(text)} bytes)")
 
 solver = AwsSolver(user_agent=USER_AGENT, domain="www.fcf.cat")
@@ -108,9 +109,8 @@ cookies = {
 # # response = await client.request(method=getattr(Method, "GET"), url=f"{URL}", timeout=timedelta(seconds = 10), headers=HEADERS, cookies = cookies)
 # response = requests.get(EQUIPO_URL, timeout=timedelta(seconds = 10), headers=REQUEST_HEADER, cookies = cookies)
 # response.raise_for_status()
-response = client.get(f"{EQUIPO_URL}", timeout=timedelta(seconds=10), headers=REQUEST_HEADER, cookies=cookies)
-response.raise_for_status()
-text = response.text()
+response = asyncio.run(client.get(f"{EQUIPO_URL}", timeout=timedelta(seconds=10), headers=REQUEST_HEADER, cookies=cookies))
+text = asyncio.run(response.text())
 # get AWS WAF cookie
 
 # try:
