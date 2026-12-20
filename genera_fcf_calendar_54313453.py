@@ -86,20 +86,20 @@ REQUEST_HEADER = {
 }
 # response = requests.get(EQUIPO_URL, timeout=timedelta(seconds = 10), headers=REQUEST_HEADER)
 client = Client(emulation=Emulation.Chrome143, cookie_store=True, redirect=Policy.limited(5))
-response = await client.get(f"{EQUIPO_URL}", timeout=timedelta(seconds=10), headers=REQUEST_HEADER)
+response = client.get(f"{EQUIPO_URL}", timeout=timedelta(seconds=10), headers=REQUEST_HEADER)
 # print(f"::warning ::Status: {response.status_code}")
 # print(f"::warning ::x-amzn-waf-action: {response.headers.get("x-amzn-waf-action", "not present")}")
 # print(f"::warning ::aws-waf-token cookie: {response.cookies.get("aws-waf-token", "not set")}")
 # print(f"::warning ::Response: {response.text}")
 # response = requests.get(EQUIPO_URL)
-# response.raise_for_status()
+response.raise_for_status()
 
 # get AWS WAF cookie
-text = await response.text()
+text = response.text()
 print(f"::warning ::Got HTML ({len(text)} bytes)")
 
 solver = AwsSolver(user_agent=USER_AGENT, domain="www.fcf.cat")
-token = await solver.solve(text)
+token = solver.solve(text)
 
 print(f"::warning ::Token: {token}")
 cookies = {
@@ -108,8 +108,9 @@ cookies = {
 # # response = await client.request(method=getattr(Method, "GET"), url=f"{URL}", timeout=timedelta(seconds = 10), headers=HEADERS, cookies = cookies)
 # response = requests.get(EQUIPO_URL, timeout=timedelta(seconds = 10), headers=REQUEST_HEADER, cookies = cookies)
 # response.raise_for_status()
-response = await client.get(f"{EQUIPO_URL}", timeout=timedelta(seconds=10), headers=REQUEST_HEADER, cookies=cookies)
-text = await response.text()
+response = client.get(f"{EQUIPO_URL}", timeout=timedelta(seconds=10), headers=REQUEST_HEADER, cookies=cookies)
+response.raise_for_status()
+text = response.text()
 # get AWS WAF cookie
 
 # try:
