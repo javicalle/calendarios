@@ -100,7 +100,7 @@ text = asyncio.run(response.text())
 print(f"::warning ::Got HTML ({len(text)} bytes)")
 
 solver = AwsSolver(user_agent=USER_AGENT, domain="www.fcf.cat")
-token = solver.solve(text)
+token = asyncio.run(solver.solve(text))
 
 print(f"::warning ::Token: {token}")
 cookies = {
