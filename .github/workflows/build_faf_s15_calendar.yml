@@ -24,8 +24,6 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7
-        with:
-          ref: javicalle-awswaf-solver-api
   
       - uses: actions/setup-python@v7
         with:
