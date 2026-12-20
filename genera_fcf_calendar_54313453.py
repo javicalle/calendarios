@@ -6,7 +6,9 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 import hashlib
 
-from rnet import Client, Emulation, Method, redirect
+import asyncio
+from wreq import Client, Emulation
+from wreq.redirect import Policy
 from AWSSolver.Solver import AwsSolver
 
 # ==========================
@@ -83,28 +85,32 @@ REQUEST_HEADER = {
   # 'Accept': '*/*',
   # 'Upgrade-Insecure-Requests': '1'
 }
-response = requests.get(EQUIPO_URL, timeout=timedelta(seconds = 10), headers=REQUEST_HEADER)
+# response = requests.get(EQUIPO_URL, timeout=timedelta(seconds = 10), headers=REQUEST_HEADER)
+client = Client(emulation=Emulation.Chrome143, cookie_store=True, redirect=Policy.limited(5))
+response = asyncio.run(client.get(f"{EQUIPO_URL}", timeout=timedelta(seconds=10), headers=REQUEST_HEADER))
 # print(f"::warning ::Status: {response.status_code}")
 # print(f"::warning ::x-amzn-waf-action: {response.headers.get("x-amzn-waf-action", "not present")}")
 # print(f"::warning ::aws-waf-token cookie: {response.cookies.get("aws-waf-token", "not set")}")
 # print(f"::warning ::Response: {response.text}")
 # response = requests.get(EQUIPO_URL)
-response.raise_for_status()
+# response.raise_for_status()
 
 # get AWS WAF cookie
-text = await response.text()
+text = asyncio.run(response.text())
 print(f"::warning ::Got HTML ({len(text)} bytes)")
 
 solver = AwsSolver(user_agent=USER_AGENT, domain="www.fcf.cat")
-token = await solver.solve(text)
+token = asyncio.run(solver.solve(text))
 
 print(f"::warning ::Token: {token}")
 cookies = {
     "aws-waf-token": token
 }
-# response = await client.request(method=getattr(Method, "GET"), url=f"{URL}", timeout=timedelta(seconds = 10), headers=HEADERS, cookies = cookies)
-response = requests.get(EQUIPO_URL, timeout=timedelta(seconds = 10), headers=REQUEST_HEADER, cookies = cookies)
-response.raise_for_status()
+# # response = await client.request(method=getattr(Method, "GET"), url=f"{URL}", timeout=timedelta(seconds = 10), headers=HEADERS, cookies = cookies)
+# response = requests.get(EQUIPO_URL, timeout=timedelta(seconds = 10), headers=REQUEST_HEADER, cookies = cookies)
+# response.raise_for_status()
+response = asyncio.run(client.get(f"{EQUIPO_URL}", timeout=timedelta(seconds=10), headers=REQUEST_HEADER, cookies=cookies))
+text = asyncio.run(response.text())
 # get AWS WAF cookie
 
 # try:
@@ -115,7 +121,7 @@ response.raise_for_status()
 #     print(e.response)
 
 
-equipo = json.loads(response.text)
+equipo = json.loads(text)
 # print("equipo: " + json.dumps(equipo, indent=2))
 
 data = equipo["data"]
